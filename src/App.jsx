@@ -1,35 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useRef } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const timerRef = useRef(null);
+
+  const [time, setTime] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
+
+  function toggleTimer() {
+    if (isRunning) {
+      //limpa o timer
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    } else {
+      //começar o timer
+      timerRef.current = setInterval(() => {
+        setTime((prevTime) => prevTime + 1);
+      }, 1000);
+    }
+
+    setIsRunning(!isRunning);
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="max-w-md  mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-lg text-center">
+      <h2 className="text-4xl font-semibold mt-4">⏳Timer: {time}</h2>
 
-export default App
+      <button
+        onClick={toggleTimer}
+        className="mt-3 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 cursor-pointer font-black"
+      >
+        {isRunning ? "Parar" : "Iniciar"}
+      </button>
+    </div>
+  );
+};
+
+export default App;
